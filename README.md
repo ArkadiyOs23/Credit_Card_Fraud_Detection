@@ -1,36 +1,26 @@
-# Credit card fraud detection
+# Credit_Card_Fraud_Detection
+## Курсовой проект Осипова Аркадия ИД22-3
 
-Coursework at the Financial University. I compared three classifiers and two ways to select features on a dataset where fraud is 0.17% of transactions.
+### Описание:
 
-Stack: Python, pandas, scikit-learn, imbalanced-learn, seaborn.
+Мошенничество с кредитными картами представляет собой случаи несанкционированного использования чужих кредитных карт для осуществления финансовых операций без ведома их законных владельцев.
 
-## Data
+С развитием электронной коммерции и стремительным ростом популярности OTT-платформ в период пандемии COVID-19, объёмы использования кредитных карт возросли в геометрической прогрессии. Вместе с этим пропорционально увеличилось и число случаев мошенничества. В современном мире автоматизация обнаружения мошеннических транзакций становится насущной необходимостью, а методы машинного обучения служат ключевыми инструментами для эффективного противодействия этим преступлениям.
 
-284,807 card transactions, 492 of them fraudulent. `V1` to `V28` are PCA components, `Time` is seconds since the first transaction, `Amount` is the transaction amount and `Class` is the target (1 for fraud).
+- **V1 - V28** : числовые признаки, являющиеся результатом преобразования PCA.
 
-The file is too large for GitHub (about 150 MB). Download [creditcard.csv](https://drive.google.com/file/d/1lbySE6i78fZfALr5b06IuyGat0favsSJ/view?usp=sharing) and put it next to the notebook.
+- **Time** : секунды, прошедшие между каждой транзакцией и первой транзакцией.
 
-## What I did
+- **Amount** : сумма транзакции.
 
-1. Selected features in two ways: 10 features by correlation with the target and 20 by ANOVA F-score.
-2. Balanced the classes with undersampling to a 1:10 ratio, then SMOTE to 1:2.
-3. Trained logistic regression, SVM and random forest on both feature sets.
+- **Class** : мошенничество или нет (1 или 0).
 
-## Results
+### Содержание:
+- Информация о наборе данных
+- Визуализация данных
+- Выбор признаков
+- Балансировка данных
+- Моделирование
+- Заключение
 
-| Model | Features | CV score (ROC-AUC) | Test ROC-AUC | F1 (fraud) |
-|---|---|---|---|---|
-| Logistic regression | ANOVA | 98.73% | 98.52% | 93% |
-| SVM | ANOVA | 98.51% | 98.20% | 92% |
-| Random forest | ANOVA | 98.28% | 98.21% | 92% |
-| Logistic regression | correlation | 98.30% | 97.96% | 92% |
-| SVM | correlation | 98.28% | 97.90% | 92% |
-| Random forest | correlation | 98.01% | 97.67% | 92% |
-
-Logistic regression on the ANOVA features scored best, but the models are close.
-
-## What I would change now
-
-I balanced the data before splitting it into train and test. The test set therefore contains synthetic SMOTE samples and far more fraud than real data, so these scores are too optimistic. The right order is to split first, resample only the training part and measure precision and recall on the original class ratio.
-
-The notebook is in Russian.
+  В файл "Путь к данным.docx" добавлена ссылка на Google Диск (https://drive.google.com/file/d/1lbySE6i78fZfALr5b06IuyGat0favsSJ/view?usp=sharing) и краткое описание по скачиванию данных.
